@@ -149,6 +149,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File docs\make-screenshots.ps1   
 
 | 文档 | 内容 |
 |---|---|
+| [CHANGELOG.md](CHANGELOG.md) | 更新日志：每个版本的功能与变化 |
 | [DESIGN.md](DESIGN.md) | 设计文档：架构、核心流程、线程模型、界面与算法 |
 | [AGENTS.md](AGENTS.md) | 开发指南：模块职责、硬性约定、设计不变量、测试纪律 |
 | [docs/ 可行性分析与设计文档](docs/2026-12-05-181426-C语言文件夹大小批量标注工具-可行性与设计文档.md) | 立项时的可行性分析、需求与方案对比 |
