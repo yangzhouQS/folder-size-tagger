@@ -203,6 +203,7 @@ static void Layout(HWND hwnd)
     if (h < 0)
         h = 0;
     MoveWindow(g_app.hList, pad, y1, (w - pad * 2) > 0 ? (w - pad * 2) : 0, h, TRUE);
+    ViewsFitLastColumn();
 }
 
 void GuiRelayout(void)
@@ -298,6 +299,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         ApplyFonts();
         Layout(hwnd);
         ViewsInitColumns();
+        ViewsFitLastColumn();
         ActionsSyncOptions();
         DragAcceptFiles(hwnd, TRUE);
         ViewsUpdateControls();

@@ -6,6 +6,7 @@
 #include <commctrl.h>
 
 void ViewsInitColumns(void);
+void ViewsFitLastColumn(void); /* 末列填充剩余宽度（窗口尺寸变化后调用） */
 int ViewsAddItem(const WCHAR *normalizedPath); /* 追加数据项并插入一行，返回下标（-1 = 失败） */
 void ViewsClearAll(void);
 void ViewsRemoveSelected(void);

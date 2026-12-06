@@ -19,7 +19,7 @@ static const struct {
     const WCHAR *text;
     int width;
 } kCols[COL_COUNT] = {
-    { L"#", 40 }, { L"状态", 170 }, { L"大小", 90 }, { L"文件数", 70 }, { L"文件夹", 460 }, { L"新名称", 320 },
+    { L"#", 36 }, { L"状态", 150 }, { L"大小", 80 }, { L"文件数", 64 }, { L"文件夹", 300 }, { L"新名称", 320 },
 };
 
 static BOOL s_rebuilding = FALSE; /* 重建行期间忽略列表通知 */
@@ -92,6 +92,23 @@ void ViewsInitColumns(void)
         lvc.pszText = (LPWSTR)kCols[i].text;
         ListView_InsertColumn(g_app.hList, i, &lvc);
     }
+}
+
+/* 末列（新名称）吃掉剩余宽度：窗口再窄也保证约 200 逻辑像素可见，更窄时出横向滚动条 */
+void ViewsFitLastColumn(void)
+{
+    int others = 0, w, i;
+    RECT rc;
+
+    if (!g_app.hList || ListView_GetColumnWidth(g_app.hList, COL_COUNT - 1) == 0)
+        return;
+    for (i = 0; i < COL_COUNT - 1; i++)
+        others += AppScale(kCols[i].width);
+    GetClientRect(g_app.hList, &rc);
+    w = rc.right - others - AppScale(4);
+    if (w < AppScale(200))
+        w = AppScale(200);
+    ListView_SetColumnWidth(g_app.hList, COL_COUNT - 1, w);
 }
 
 static void InsertRow(int index)
