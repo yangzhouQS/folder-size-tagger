@@ -152,4 +152,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\cli-test.ps1
 | `WM_COPYDATA` 分配漏乘 `sizeof(WCHAR)` | 堆损坏 0xC0000374，第二实例转交后主进程退出 | 修正分配大小 |
 | `Makefile` 依赖 cmd 语法 | sh 在 PATH 时 `clean` 失败 | 固定 `SHELL = cmd.exe` |
 
-与设计文档的差异、模块职责与设计不变量见项目内 `DESIGN.md` 与 `AGENTS.md`。未执行 git 提交。
+与设计文档的差异、模块职责与设计不变量见项目内 `DESIGN.md` 与 `AGENTS.md`。
+
+代码已推送：`https://github.com/yangzhouQS/folder-size-tagger`（分支 `main`，提交 `7165fdf`）。
+
+## 后续调整（2026-12-05 晚）
+
+- **界面**：列表末列「新名称」改为自动填充剩余宽度（`ViewsFitLastColumn`）。此前默认窗口宽度下该列会被截断，需要横向滚动才能看到。改后单测与命令行测试仍全部通过。
+- **文档**：新增 3 张界面截图（`docs/images/`）与截图脚本 `docs/make-screenshots.ps1`；重写 `README.md`、`AGENTS.md`、`DESIGN.md`，介绍中配截图说明。
